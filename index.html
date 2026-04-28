@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obsidian Resume Pro | Master Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased text-zinc-200">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass p-10 rounded-3xl shadow-2xl w-full max-w-md border border-zinc-800">
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-extrabold text-white tracking-tighter">Obsidian<span class="text-blue-500">.</span></h2>
+                <p class="text-zinc-400 mt-2">Admin: admin | Pass: 123</p>
+            </div>
+            <div class="space-y-5">
+                <input type="text" id="username" placeholder="Username" class="input-field">
+                <input type="password" id="password" placeholder="Password" class="input-field">
+                <button onclick="handleLogin()" class="btn-primary w-full h-14 text-lg">Enter Builder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUILDER SECTION -->
+    <div id="builder-section" class="hidden min-h-screen pb-12">
+        <header class="sticky top-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-800 mb-8">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-white tracking-tighter">Obsidian<span class="text-blue-500">Resume</span></h1>
+                <div class="flex items-center gap-4">
+                    <button onclick="window.print()" class="btn-success">Download PDF</button>
+                    <button onclick="handleLogout()" class="btn-logout">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container mx-auto px-6 flex flex-col xl:flex-row gap-10">
+            <!-- Sidebar Controls -->
+            <div class="xl:w-[400px] flex-shrink-0 space-y-6">
+                
+                <!-- Layout Selection -->
+                <div class="card p-6">
+                    <h3 class="sidebar-label text-blue-500">Layout Template</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="setTemplate('modern', this)" class="btn-template active-template">Modern 2-Col</button>
+                        <button onclick="setTemplate('minimal', this)" class="btn-template">Minimalist</button>
+                    </div>
+                </div>
+
+                <!-- Design Panel -->
+                <div class="card p-6">
+                    <h3 class="sidebar-label text-blue-500">Design & Style</h3>
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-4">
+                            <img id="controlImgPreview" src="https://via.placeholder.com/80" class="w-16 h-16 rounded-full object-cover border-2 border-zinc-700">
+                            <button onclick="triggerFileInput()" class="btn-secondary flex-1 py-2 text-xs">Upload Photo</button>
+                            <input type="file" id="imageInput" accept="image/*" onchange="previewImage(event)" class="hidden">
+                        </div>
+                        <select id="fontFamily" onchange="updatePreview()" class="select-field text-sm">
+                            <option value="'Inter', sans-serif">Modern (Inter)</option>
+                            <option value="'Playfair Display', serif">Elegant (Playfair)</option>
+                            <option value="'Roboto Mono', monospace">Technical (Mono)</option>
+                        </select>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-zinc-500" id="colorHex">#3B82F6</span>
+                            <input type="color" id="accentColor" value="#3b82f6" onchange="updatePreview()" class="w-8 h-8 rounded bg-transparent cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Input -->
+                <div class="card p-6">
+                    <h3 class="sidebar-label text-blue-500">Content</h3>
+                    <div class="space-y-4">
+                        <input type="text" id="inName" placeholder="Full Name" onkeyup="updatePreview()" class="input-field">
+                        <input type="text" id="inJob" placeholder="Job Title" onkeyup="updatePreview()" class="input-field">
+                        <textarea id="inAbout" placeholder="Professional Summary..." onkeyup="updatePreview()" class="input-field h-24 resize-none"></textarea>
+                        <textarea id="inExp" placeholder="Work Experience (Use Enter for new lines)..." onkeyup="updatePreview()" class="input-field h-40 resize-none text-xs"></textarea>
+                        <div class="grid grid-cols-2 gap-3">
+                            <textarea id="inSkills" placeholder="Skills..." onkeyup="updatePreview()" class="input-field h-24 resize-none text-xs"></textarea>
+                            <textarea id="inLang" placeholder="Languages..." onkeyup="updatePreview()" class="input-field h-24 resize-none text-xs"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="flex-1 flex justify-center">
+                <div id="resume-preview" class="resume-sheet bg-white text-black p-12 shadow-2xl rounded-sm temp-modern">
+                    <div class="resume-header flex items-center gap-10 mb-10">
+                        <img id="prevImg" src="https://via.placeholder.com/150" class="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg bg-zinc-50">
+                        <div class="header-text flex-1">
+                            <h1 id="prevName" class="text-5xl font-extrabold uppercase tracking-tighter text-zinc-950">Your Name</h1>
+                            <p id="prevJob" class="text-xl text-zinc-500 font-light mt-1 italic">Your Profession</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resume-body flex gap-10 border-t-2 pt-8">
+                        <div class="main-col w-2/3 space-y-8 text-sm">
+                            <section>
+                                <h2 class="section-title mb-3" id="titleProfile">Profile</h2>
+                                <p id="prevAbout" class="leading-relaxed text-zinc-800">Your summary will appear here...</p>
+                            </section>
+                            <section>
+                                <h2 class="section-title mb-3" id="titleExp">Experience</h2>
+                                <div id="prevExp" class="leading-relaxed text-zinc-800 whitespace-pre-line">Your history...</div>
+                            </section>
+                        </div>
+                        <div class="side-col w-1/3 space-y-8 border-l pl-8 text-sm">
+                            <section>
+                                <h2 class="section-title mb-3" id="titleSkills">Skills</h2>
+                                <div id="prevSkills" class="leading-relaxed text-zinc-800 whitespace-pre-line">List of skills...</div>
+                            </section>
+                            <section>
+                                <h2 class="section-title mb-3" id="titleLang">Languages</h2>
+                                <div id="prevLang" class="leading-relaxed text-zinc-800 whitespace-pre-line">Languages known...</div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

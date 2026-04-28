@@ -1,0 +1,150 @@
+
+body {
+    background-color: #09090b;
+}
+
+.glass {
+    background: rgba(24, 24, 27, 0.8);
+    backdrop-filter: blur(15px);
+}
+
+.card {
+    background-color: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 1.25rem;
+}
+
+.sidebar-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+}
+
+.input-field,
+.select-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: #09090b;
+    border: 1px solid #27272a;
+    border-radius: 0.75rem;
+    color: white;
+    transition: 0.2s;
+}
+
+.input-field:focus {
+    border-color: #3b82f6;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    border-radius: 1rem;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #27272a;
+    color: #e4e4e7;
+    border: 1px solid #3f3f46;
+    border-radius: 0.5rem;
+}
+
+.btn-success {
+    background: #059669;
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+}
+
+.btn-logout {
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 0.5rem;
+}
+
+.btn-logout:hover {
+    background: rgba(248, 113, 113, 0.1);
+    border-color: #ef4444;
+}
+
+.btn-template {
+    background: #09090b;
+    color: #71717a;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 2px solid transparent;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.active-template {
+    border-color: #3b82f6;
+    color: white;
+}
+
+/* Resume Rendering */
+.resume-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    transform: scale(0.85);
+    transform-origin: top center;
+    transition: 0.4s ease;
+}
+
+.section-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.25rem;
+}
+
+/* Minimal Layout*/
+.temp-minimal .resume-header {
+    flex-direction: column;
+    text-align: center;
+}
+
+.temp-minimal .resume-body {
+    flex-direction: column;
+    border-top-width: 2px;
+}
+
+.temp-minimal .main-col,
+.temp-minimal .side-col {
+    width: 100%;
+    border: none;
+    padding-left: 0;
+}
+
+@media print {
+    body {
+        background: white !important;
+    }
+
+    header,
+    .xl\:w-\[400px\] {
+        display: none !important;
+    }
+
+    .resume-sheet {
+        transform: scale(1);
+        box-shadow: none;
+        width: 100%;
+        margin: 0;
+    }
+}
